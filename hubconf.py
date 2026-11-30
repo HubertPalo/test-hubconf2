@@ -16,6 +16,7 @@ def _load_config():
 def _make_entrypoint(repository_config, model_version_config):
     repository_id = repository_config["repository_main"]
     model_id = model_version_config["entrypoint"]
+    print("ENTRYPOINT", repository_id, model_id)
     def entrypoint(**kwargs):
         return _torch.hub.load(
             repository_id,
