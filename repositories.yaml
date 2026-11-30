@@ -15,7 +15,7 @@ models:
     versions:
     - repo_id: benchmarking-encoders-2026
       entrypoint: lfr_ts2vec_ms
-      checksum: 9bb230996ad2aac96d31712e5c8514e7c830bb83d69ebf8d8075a1c4d621aab1
+      checksum: 9e397bfc320a227f5ade9232d2288f1a7e5c21cdd71ae2da77aefb57eaae3b2c
       kwargs:
         role: pretrained
         head: false
