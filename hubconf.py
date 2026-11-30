@@ -37,6 +37,7 @@ def _register_models():
     for model_config in model_configs:
         alias = model_config.get("alias", "")
         model_versions = model_config.get("versions",[])
+        print(f"Model {alias} versions", model_versions)
         if not alias.isidentifier():
             raise ValueError(f"Invalid alias ({alias}).")
         if len(model_versions) == 0:
