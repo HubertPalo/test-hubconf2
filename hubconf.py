@@ -31,7 +31,7 @@ def _make_entrypoint(repository_config, model_version_config):
 def _register_models():
     config = _load_config()
 
-    model_configs = config.get("models", []):
+    model_configs = config.get("models", [])
     repos_configs = config.get("repositories", [])
 
     for model_config in model_configs:
