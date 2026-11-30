@@ -28,8 +28,10 @@ def _make_entrypoint(repository_config, model_version_config):
     model_id = model_version_config["entrypoint"]
     registered_code = model_version_config["checksum"]
     author_in_charge = repository_config["author_in_charge"]
+    extra_kwargs = model_version_config.get("kwargs", {})
     def entrypoint_func(**kwargs):
         print("KWARGS", kwargs)
+        kwargs.update(extra_kwargs)
         loaded_model = _torch.hub.load(repository_id, model_id, **kwargs)
         if not _verify_model(loaded_model, registered_code):
             general_message = f"Checksum mismatch: loaded model weights differ from the registered checksum."
