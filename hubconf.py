@@ -45,7 +45,7 @@ def _register_models():
             version_config = model_versions[-1]
             repository_config = repos_config[version_config["repo_id"]]
             globals()[name] = _make_entrypoint(repository_config, model_version_config)
-        except Exception e:
+        except Exception as e:
             continue
         
 
