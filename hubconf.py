@@ -13,17 +13,17 @@ def _load_config():
         return _yaml.safe_load(f) or {}
 
 
-def _make_entrypoint(model_config, repository_id):
+def _make_entrypoint(repository_config, model_version_config):
+    repository_id = repository_config["repository_main"]
+    model_id = model_version_config["entrypoint"]
     def entrypoint(**kwargs):
         return _torch.hub.load(
             repository_id,
-            model_config["entrypoint"],
+            model_id,
             **kwargs,
         )
-
     entrypoint.__doc__ = (
-        f"Load {model_config['alias']} "
-        f"from {repository_id}."
+        f"Load the {model_id} model from the {repository_id} repository."
     )
     return entrypoint
 
@@ -31,27 +31,46 @@ def _make_entrypoint(model_config, repository_id):
 def _register_models():
     config = _load_config()
 
-    for repo in config.get("repositories", []):
-        repository_id = repo["repository_id"]
-        publisher = repo["publisher"]
-        publication_year = repo["publication_year"]
-        author = repo["author_in_charge"]
-        author_initials = author[author.index("(")+1:author.index(")")]
-        base_prefix = publisher + str(publication_year)[-2:] + author_initials
+    model_configs = config.get("models", []):
+    repos_configs = config.get("repositories", [])
 
-        for model in repo.get("models", []):
-            name = f"{base_prefix}_{model['alias']}"
+    for model_config in model_configs:
+        alias = model_config.get("alias", "")
+        model_versions = model_config.get("versions",[])
+        if not alias.isidentifier():
+            raise ValueError(f"Invalid alias ({alias}).")
+        if len(model_versions) == 0:
+            continue
+        try:
+            version_config = model_versions[-1]
+            repository_config = repos_config[version_config["repo_id"]]
+            globals()[name] = _make_entrypoint(repository_config, model_version_config)
+        except Exception e:
+            continue
+        
 
-            if not name.isidentifier():
-                raise ValueError(
-                    f"El nombre {name!r} no es un identificador "
-                    "Python válido. Usa guiones bajos en lugar "
-                    "de guiones."
-                )
 
-            globals()[name] = _make_entrypoint(
-                model, repository_id
-            )
+    # for repo in config.get("repositories", []):
+    #     repository_id = repo["repository_id"]
+    #     publisher = repo["publisher"]
+    #     publication_year = repo["publication_year"]
+    #     author = repo["author_in_charge"]
+    #     author_initials = author[author.index("(")+1:author.index(")")]
+    #     base_prefix = publisher + str(publication_year)[-2:] + author_initials
+
+    #     for model in repo.get("models", []):
+    #         name = f"{base_prefix}_{model['alias']}"
+
+    #         if not name.isidentifier():
+    #             raise ValueError(
+    #                 f"El nombre {name!r} no es un identificador "
+    #                 "Python válido. Usa guiones bajos en lugar "
+    #                 "de guiones."
+    #             )
+
+    #         globals()[name] = _make_entrypoint(
+    #             model, repository_id
+    #         )
 
 
 _register_models()
