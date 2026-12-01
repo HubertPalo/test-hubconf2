@@ -23,23 +23,28 @@ def _load_config():
     with _CONFIG_PATH.open(encoding="utf-8") as f:
         return _yaml.safe_load(f) or {}
 
-def _make_entrypoint(repository_config, model_version_config):
-    repository_id = repository_config["repository_main"]
-    model_id = model_version_config["entrypoint"]
-    registered_code = model_version_config["checksum"]
-    author_in_charge = repository_config["author_in_charge"]
-    extra_kwargs = model_version_config.get("kwargs", {})
-    def entrypoint_func(**kwargs):
-        print("KWARGS", kwargs, extra_kwargs)
+def _make_entrypoint(repositories_config, model_config):
+    def entrypoint_func(version="latest", **kwargs):
+        if version not in ["latest"] + list(range(1, len(model_config["versions"]) + 1)):
+            raise ValueError(f"Invalid version ({version}).")
+        if version == "latest":
+            version_config = model_config["versions"][-1]
+        elif isinstance(version, int):
+            version_config = model_config["versions"][version-1]
+        extra_kwargs = version_config.get("kwargs", {})
         kwargs.update(extra_kwargs)
+        repository_config = repositories_config[version_config["repo_id"]]
+        repository_id = repository_config["repository_main"]
+        model_id = version_config["entrypoint"]
+        registered_code = version_config["checksum"]
         loaded_model = _torch.hub.load(repository_id, model_id, **kwargs)
         if not _verify_model(loaded_model, registered_code):
             general_message = f"Checksum mismatch: loaded model weights differ from the registered checksum."
-            responsible = f"Please contact {author_in_charge}."
+            responsible = f"Please contact the authors of the repository."
             warnings.warn(f"{general_message} {responsible}", UserWarning)
         return loaded_model
     entrypoint_func.__doc__ = (
-        f"Load the {model_id} model from the {repository_id} repository."
+        f"Load the model registered in the {model_config['alias']} alias. Found {len(model_config['versions'])} version(s)."
     )
     return entrypoint_func
 
@@ -52,15 +57,14 @@ def _register_models():
     for model_config in model_configs:
         alias = model_config.get("alias", "")
         model_versions = model_config.get("versions",[])
-        print(f"Model {alias} versions", model_versions)
         if not alias.isidentifier():
             raise ValueError(f"Invalid alias ({alias}).")
         if len(model_versions) == 0:
             continue
         try:
-            model_version_config = model_versions[-1]
-            repository_config = repos_configs[model_version_config["repo_id"]]
-            globals()[alias] = _make_entrypoint(repository_config, model_version_config)
+            # model_version_config = model_versions[-1]
+            # repository_config = repos_configs[model_version_config["repo_id"]]
+            globals()[alias] = _make_entrypoint(repos_configs, model_config)
         except Exception as e:
             print(e)
             continue
