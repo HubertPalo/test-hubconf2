@@ -11,11 +11,294 @@ repositories:
     - parameter_name: role
     - parameter_name: head
 models:
-  - alias: LFR_T2V_MS
+# ----------------------------------------------------------------------------------------------------------------------
+# Models from "Benchmarking Encoders and Self-Supervised Learning for Smartphone-Based Human Activity Recognition"
+# ----------------------------------------------------------------------------------------------------------------------
+  - alias: DIET_RESNETSE5_KH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: diet_resnetse5_kh
+      checksum: 8bf7ade99200a62d97e3521b12cc9ca437fb38e2a3d9577bc800069ff55c3a84
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: DIET_RESNETSE5_UCI
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: diet_resnetse5_uci
+      checksum: 939657016672808e83640daa21b65babeb8cb869943032b3f139462161b2c8a3
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: LFR_IMUTRANSFORMER_KH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: lfr_imutransformer_kh
+      checksum: d619099889084813a3f6651aaa7fe7a94c6fcbfdfcd1827a13ef35438a85cfd8
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: LFR_IMUTRANSFORMER_RWTHIGH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: lfr_imutransformer_rwthigh
+      checksum: 4dcb11abf0823575bc3b512766fc2598c65d95364297f35e32db1e868a4dda68
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: LFR_IMUTRANSFORMER_RWWAIST
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: lfr_imutransformer_rwwaist
+      checksum: f118aeb182a49b0ee6241182e7e5e8e40de2345382e5e48ae7ba3c5088fa558f
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: LFR_RESNETSE5_MS
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: lfr_resnetse5_ms
+      checksum: 3618083d179f5c108e8895cc57415bf1afdc8ad3c58eb5291b581df6371c89e3
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: LFR_TS2VEC_MS
     versions:
     - repo_id: benchmarking-encoders-2026
       entrypoint: lfr_ts2vec_ms
       checksum: 9e397bfc320a227f5ade9232d2288f1a7e5c21cdd71ae2da77aefb57eaae3b2c
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: LFR_TSTCC_MS
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: lfr_tstcc_ms
+      checksum: 959861347c9642f1d2d45e385c88cb9409674e78d6ba44315f3c177c5a8850fa
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: LFR_TSTCC_RWTHIGH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: lfr_tstcc_rwthigh
+      checksum: ddb5b14dd79575bd9a69448b1a5d5f91452adc4d2b47da095fc28daafc7087ed
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_CNNPFF_KH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_cnnpff_kh
+      checksum: 274aa5c633c05e78975a349914c8e47fa2bf3d51bd3f5f94dda5ea3f194a3317
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_CNNPFF_MS
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_cnnpff_ms
+      checksum: 8de42b18002b93242ac97a4ed24b04b7a13d89809ced734afaf039a9ba26a932
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_CNNPFF_RWTHIGH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_cnnpff_rwthigh
+      checksum: 6ec5d15e988b41310f2362e43d9eff59f7deee304bf0ea4d84a98c36c42476ac
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_CNNPFF_RWWAIST
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_cnnpff_rwwaist
+      checksum: d6897f905dd9232a33487a6a37fb255c85674aa97d43615822eb3bc7ab04a31f
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_CNNPFF_UCI
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_cnnpff_uci
+      checksum: 08cd7a82c1aa0771e2bf3cc47d4ddc1e3982bb5320e743dc0949fd8e488b333f
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_CNNPFF_WISDM
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_cnnpff_wisdm
+      checksum: db662fc4ffd5dd81c526ae95c9128a6821073d1bbd9d43743ea81f488ab09167
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_IMUTRANSFORMER_MS
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_imutransformer_ms
+      checksum: 7f81fb7042124c4624cd97bc52b22e810ab887e4293923ca7bad09311c41bcdd
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_IMUTRANSFORMER_UCI
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_imutransformer_uci
+      checksum: 5cce7ac2a611cfb5737967af2f486527d1ce052c0eb3d55173330fb896be5524
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_IMUTRANSFORMER_WISDM
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_imutransformer_wisdm
+      checksum: bf9dabb30a091fa142cd9ffaeb0a51c0fff2c14aa19a9466aceb3496b3174ddd
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_RESNETSE5_RWTHIGH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_resnetse5_rwthigh
+      checksum: adeaf32f984bdb95d0f4e46a5c0e1ac6cedf891c9b7dc7a938ddfb1a3ca501b9
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_RESNETSE5_RWWAIST
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_resnetse5_rwwaist
+      checksum: 6f0a854b77437cc1eddc1fdfc8e5c56d4844c21a08d38207c04ae433881d8021
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_RESNETSE5_WISDM
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_resnetse5_wisdm
+      checksum: 0c95c3b5cc01a954fd06923f2693b12b60577a2896dc58540a5a4c46566b8f36
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_RNN_KH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_rnn_kh
+      checksum: 628ba25f3508d4f4a573beb4c1b576365d8343abfeaeb7affabe8b43d1b18357
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_RNN_MS
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_rnn_ms
+      checksum: 7732150cd30a65f6e1f84700ef9331000dad4f24548774d6da1b8ed331f48564
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_RNN_RWTHIGH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_rnn_rwthigh
+      checksum: 6dee4362c32abcdf4c083fd2f166f89255fc3b994db44676ee241b1f4b5144f1
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_RNN_RWWAIST
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_rnn_rwwaist
+      checksum: 17d46f6d25fc5a464719bfe51d678f18b2b0fb7482541944c1edf6881ad467a6
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_RNN_UCI
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_rnn_uci
+      checksum: e9b341ad8d4eebf52cb3ea9a6e9df3bd5cabd28e3240931203ded0d77acc9c2a
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_RNN_WISDM
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_rnn_wisdm
+      checksum: 0844aee00eefffb79f75fb755433beb07536799bbefdf605a3b727676ff57e45
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_TS2VEC_KH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_ts2vec_kh
+      checksum: 3c38e50d0c486dfccc495f27762c4d4c5ab0ee6a148cc5683960a26d3f2e4b92
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_TS2VEC_RWTHIGH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_ts2vec_rwthigh
+      checksum: 8b2b9cbeba5458ff682f48e44536596f0f4eb605f49d073671332dc644f9589a
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_TS2VEC_RWWAIST
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_ts2vec_rwwaist
+      checksum: 31f65b124bb0e4689f7ee631d2d498044a837c132845cb06f6b0cee74652d431
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_TS2VEC_UCI
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_ts2vec_uci
+      checksum: afa074d2faa69d4072503a67fe1d2fd1fc9d5795a113c8c9ce98fe3e4140392d
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_TS2VEC_WISDM
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_ts2vec_wisdm
+      checksum: 22df8f2e93a5550bc3baaf6281ba350626c3e5c38c48391c5b12af59f66ab3f9
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_TSTCC_KH
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_tstcc_kh
+      checksum: e49ac4c7325cd875356b392de491adb03d499037b62efb257acf7f5c6445ac47
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_TSTCC_RWWAIST
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_tstcc_rwwaist
+      checksum: ea038e5b64a05511ce6e36546a60d96dd47fa6578cd02097f8b31b452f3dd0a4
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_TSTCC_UCI
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_tstcc_uci
+      checksum: fe74d1eeebdb8caf306c2d212ce0caaf9f61f0fd378c29a2426f9bac58180e62
+      kwargs:
+        role: pretrained
+        head: false
+  - alias: TFC_TSTCC_WISDM
+    versions:
+    - repo_id: benchmarking-encoders-2026
+      entrypoint: tfc_tstcc_wisdm
+      checksum: 897758f8d6618de6126915795ec555bc79c3e1b40cfafc70364e72e2ad99f7fb
       kwargs:
         role: pretrained
         head: false
