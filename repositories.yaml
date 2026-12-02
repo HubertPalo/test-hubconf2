@@ -10,6 +10,8 @@ repositories:
     extra_parameters:
     - parameter_name: role
     - parameter_name: head
+    requirements:
+    - minerva==0.3.10b0
 models:
 # ----------------------------------------------------------------------------------------------------------------------
 # Models from "Benchmarking Encoders and Self-Supervised Learning for Smartphone-Based Human Activity Recognition"

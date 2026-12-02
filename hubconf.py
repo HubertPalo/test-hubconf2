@@ -3,12 +3,29 @@ import hashlib
 import torch as _torch
 import yaml as _yaml
 import warnings
+from importlib.metadata import version as get_package_version, PackageNotFoundError
+from packaging.version import Version
+import re
+
 
 dependencies = ["torch"]
 
 _CONFIG_PATH = _Path(__file__).parent / "repositories.yaml"
 
 
+def _verify_requirements(repository_config):
+    requirements = repository_config.get("requirements", [])
+    for requirement in requirements:
+        package_required, package_version_required = re.split('>=|==|<=', requirement)
+        try:
+            package_version_installed = get_package_version(package_required)
+            if Version(package_version_installed) != Version(package_version_required):
+                warnings.warn(
+                    f"Package '{package_required}' versions required ({package_version_required}) and installed ({package_version_installed}) do not match."
+                )
+        except PackageNotFoundError:
+            warnings.warn(f"Package '{package_required}' is not installed. Please install it.")
+        
 def _verify_model(model, checksum):
     sha256 = hashlib.sha256()
     for name, tensor in sorted(model.state_dict().items()):
@@ -34,6 +51,7 @@ def _make_entrypoint(repositories_config, model_config):
         extra_kwargs = version_config.get("kwargs", {})
         kwargs.update(extra_kwargs)
         repository_config = repositories_config[version_config["repo_id"]]
+        _verify_requirements(repository_config)
         repository_id = repository_config["repository_main"]
         model_id = version_config["entrypoint"]
         registered_code = version_config["checksum"]
