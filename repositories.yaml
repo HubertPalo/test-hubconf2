@@ -12,6 +12,20 @@ repositories:
     - parameter_name: head
     requirements:
     - minerva==0.3.10b0
+  har-diffusion-representations-2026:
+    repository_main: H-IAAC/HAR-Diffusion-Representations:main
+    repository_description: Diffusion models for the preprint "Self-Supervised Diffusion Model Representations for Smartphone Human Activity Recognition"
+    publisher: null
+    publication_year: 2026
+    author_in_charge: César Ernesto Achahui Vilca (CV)
+    tag: har-diffusion-representations
+    paper_title: Self-Supervised Diffusion Model Representations for Smartphone Human Activity Recognition
+    extra_parameters:
+    - parameter_name: stage
+    - parameter_name: head
+    - parameter_name: custom_encoder
+    requirements:
+    - minerva==0.3.11b0
 models:
 # ----------------------------------------------------------------------------------------------------------------------
 # Models from "Benchmarking Encoders and Self-Supervised Learning for Smartphone-Based Human Activity Recognition"
@@ -304,3 +318,342 @@ models:
       kwargs:
         role: pretrained
         head: false
+# ----------------------------------------------------------------------------------------------------------------------
+# Models from "Self-Supervised Diffusion Model Representations for Smartphone Human Activity Recognition"
+# ----------------------------------------------------------------------------------------------------------------------
+  - alias: DIFFWAVE_KH_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-kh
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFWAVE_MS_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-ms
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFWAVE_RWTHIGH_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-rw-thigh
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFWAVE_RWWAIST_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-rw-waist
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFWAVE_UCI_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-uci
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFWAVE_WISDM_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-wisdm
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFWAVE_KH_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-kh
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFWAVE_MS_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-ms
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFWAVE_RWTHIGH_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-rw-thigh
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFWAVE_RWWAIST_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-rw-waist
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFWAVE_UCI_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-uci
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFWAVE_WISDM_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffwave-wisdm
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: BIODIFFUSION_KH_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-kh
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: BIODIFFUSION_MS_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-ms
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: BIODIFFUSION_RWTHIGH_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-rw-thigh
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: BIODIFFUSION_RWWAIST_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-rw-waist
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: BIODIFFUSION_UCI_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-uci
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: BIODIFFUSION_WISDM_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-wisdm
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: BIODIFFUSION_KH_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-kh
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: BIODIFFUSION_MS_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-ms
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: BIODIFFUSION_RWTHIGH_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-rw-thigh
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: BIODIFFUSION_RWWAIST_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-rw-waist
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: BIODIFFUSION_UCI_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-uci
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: BIODIFFUSION_WISDM_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: biodiffusion-wisdm
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFUSIONTS_KH_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-kh
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFUSIONTS_MS_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-ms
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFUSIONTS_RWTHIGH_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-rw-thigh
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFUSIONTS_RWWAIST_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-rw-waist
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFUSIONTS_UCI_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-uci
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFUSIONTS_WISDM_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-wisdm
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: DIFFUSIONTS_KH_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-kh
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFUSIONTS_MS_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-ms
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFUSIONTS_RWTHIGH_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-rw-thigh
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFUSIONTS_RWWAIST_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-rw-waist
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFUSIONTS_UCI_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-uci
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: DIFFUSIONTS_WISDM_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: diffusionts-wisdm
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: TS_LDM_KH_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-kh
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: TS_LDM_MS_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-ms
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: TS_LDM_RWTHIGH_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-rw-thigh
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: TS_LDM_RWWAIST_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-rw-waist
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: TS_LDM_UCI_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-uci
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: TS_LDM_WISDM_GENERATOR
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-wisdm
+      checksum: null
+      kwargs:
+        stage: generator
+  - alias: TS_LDM_KH_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-kh
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: TS_LDM_MS_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-ms
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: TS_LDM_RWTHIGH_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-rw-thigh
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: TS_LDM_RWWAIST_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-rw-waist
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: TS_LDM_UCI_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-uci
+      checksum: null
+      kwargs:
+        stage: classifier
+  - alias: TS_LDM_WISDM_CLASSIFIER
+    versions:
+    - repo_id: har-diffusion-representations-2026
+      entrypoint: ts_ldm-wisdm
+      checksum: null
+      kwargs:
+        stage: classifier
