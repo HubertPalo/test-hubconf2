@@ -325,335 +325,335 @@ models:
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-kh
-      checksum: null
+      checksum: 3846bb734741ac38b7aa2afbfd53c490961b85cb07a45d180102b9dca2f6e364
       kwargs:
         stage: generator
   - alias: DIFFWAVE_MS_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-ms
-      checksum: null
+      checksum: 0397ae4ca711f861639c61e9e55e9a2c9fbccc30cc4b9a18d9bb52dcfd9bb0d3
       kwargs:
         stage: generator
   - alias: DIFFWAVE_RWTHIGH_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-rw-thigh
-      checksum: null
+      checksum: 70a46287f80b640793315363373e1ad2ca9d68a966f612609fe8b8f59d88c52d
       kwargs:
         stage: generator
   - alias: DIFFWAVE_RWWAIST_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-rw-waist
-      checksum: null
+      checksum: edf7c5c9209521ef38b9993c625edb8811f8375be5241684f2a42a95bd35b49b
       kwargs:
         stage: generator
   - alias: DIFFWAVE_UCI_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-uci
-      checksum: null
+      checksum: 30ceb840e0e399f42e3bc06ae1c163421fb96a49616128d2a8307563fcc83c78
       kwargs:
         stage: generator
   - alias: DIFFWAVE_WISDM_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-wisdm
-      checksum: null
+      checksum: 36e941094eccd3b00bb4911f3cac78d1052355ef2e9958a6dd9889593a309563
       kwargs:
         stage: generator
   - alias: DIFFWAVE_KH_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-kh
-      checksum: null
+      checksum: a06ea0730b60e0c8a20b25467e86c795da2d143740b63438171f7f014a2a2cb7
       kwargs:
         stage: classifier
   - alias: DIFFWAVE_MS_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-ms
-      checksum: null
+      checksum: 5c6aa23df207a61423086f9b236b104fb455f7ab3f9af0ca9d7947fe32ede664
       kwargs:
         stage: classifier
   - alias: DIFFWAVE_RWTHIGH_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-rw-thigh
-      checksum: null
+      checksum: 87f74be9c9e3d2ad9dca67d6dd39b32c0ea06233b70d0bf1b05d8c512f7228c6
       kwargs:
         stage: classifier
   - alias: DIFFWAVE_RWWAIST_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-rw-waist
-      checksum: null
+      checksum: 4eb8a2eeb2f2a380358bada2adb4c5019e4fd7d87ed5e00f45402abf4866dcce
       kwargs:
         stage: classifier
   - alias: DIFFWAVE_UCI_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-uci
-      checksum: null
+      checksum: 926efccb9d3509ca8324e652872ad68588dedc597442c5bbce5ba87ca3d899af
       kwargs:
         stage: classifier
   - alias: DIFFWAVE_WISDM_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffwave-wisdm
-      checksum: null
+      checksum: 548a56b197fa0a1c726643ee2ae61fcd99849c8694065957bd38e5ba6b0b2ae6
       kwargs:
         stage: classifier
   - alias: BIODIFFUSION_KH_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-kh
-      checksum: null
+      checksum: 62c200164b3527412c239e52d38ea1d412ddfc7296cf5aff248d692964d0d482
       kwargs:
         stage: generator
   - alias: BIODIFFUSION_MS_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-ms
-      checksum: null
+      checksum: 06c7a077bdda45ce0637ecf0f7a2594240ebad0f03b9424b1edb31a5bc0f8a3f
       kwargs:
         stage: generator
   - alias: BIODIFFUSION_RWTHIGH_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-rw-thigh
-      checksum: null
+      checksum: e8bba3eaba08efe2da46be9a3420590d7488acaf9256c43ec0ac738cd2a134e9
       kwargs:
         stage: generator
   - alias: BIODIFFUSION_RWWAIST_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-rw-waist
-      checksum: null
+      checksum: 9b36a820146cec1235a5f302e7a18cb278a7717af1855c03f4d4f388c66441be
       kwargs:
         stage: generator
   - alias: BIODIFFUSION_UCI_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-uci
-      checksum: null
+      checksum: 0749257e9eac7a663b329d1e75580ace8b9b5c8e4177ababe5ef968145ed6a25
       kwargs:
         stage: generator
   - alias: BIODIFFUSION_WISDM_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-wisdm
-      checksum: null
+      checksum: 18c36480fdbccf2a11b987d227ed9f6840f4730e456b8d85b405dcf8f57741ba
       kwargs:
         stage: generator
   - alias: BIODIFFUSION_KH_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-kh
-      checksum: null
+      checksum: 0f01823319a3cb58179dc6ff767b644ec7a4ceb24bddefde0936ddeb3a133027
       kwargs:
         stage: classifier
   - alias: BIODIFFUSION_MS_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-ms
-      checksum: null
+      checksum: 1cd193054b0327a8e86acfb569f941fe269e4c5d5f340a6b7f16c82f9b58c518
       kwargs:
         stage: classifier
   - alias: BIODIFFUSION_RWTHIGH_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-rw-thigh
-      checksum: null
+      checksum: 37a248f7d1752d22d8268caab485cd4b60efebf637cdfe2b0f0bb688040bc568
       kwargs:
         stage: classifier
   - alias: BIODIFFUSION_RWWAIST_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-rw-waist
-      checksum: null
+      checksum: 6f999547610d86411d2e1ef35fdb2306128fd1d86e87314cbc8744fadd0099c0
       kwargs:
         stage: classifier
   - alias: BIODIFFUSION_UCI_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-uci
-      checksum: null
+      checksum: 43b700cab42d8988b3746d730c0a7f7b00c2cf0d020ce35c917a81df163b9551
       kwargs:
         stage: classifier
   - alias: BIODIFFUSION_WISDM_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: biodiffusion-wisdm
-      checksum: null
+      checksum: a654f69efd7344801a6ea4ad84c78b7f9f56f4e9a7f4cf9288347ed24792c460
       kwargs:
         stage: classifier
   - alias: DIFFUSIONTS_KH_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-kh
-      checksum: null
+      checksum: c9b9bf94325a9852dc0e30a89337d513bbcb45f25563aaded0f7d8e61b88731e
       kwargs:
         stage: generator
   - alias: DIFFUSIONTS_MS_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-ms
-      checksum: null
+      checksum: 8a996a1c0956d215bc682ca4c0d82a3ee97e176ec5fcc5157235d6a5267a8a7c
       kwargs:
         stage: generator
   - alias: DIFFUSIONTS_RWTHIGH_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-rw-thigh
-      checksum: null
+      checksum: 9dadd301fd853bd54df994d00846be031ef301b03dd3caaeb8e6205465b6b93e
       kwargs:
         stage: generator
   - alias: DIFFUSIONTS_RWWAIST_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-rw-waist
-      checksum: null
+      checksum: 9edbeb5bdb304557d0775bfa2782819f4106eec88925ed86e992b4706a2b6f85
       kwargs:
         stage: generator
   - alias: DIFFUSIONTS_UCI_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-uci
-      checksum: null
+      checksum: 681865458ed5660b56495e93f405363e9dc04c72878ea6f0c1ae3514683175c0
       kwargs:
         stage: generator
   - alias: DIFFUSIONTS_WISDM_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-wisdm
-      checksum: null
+      checksum: fed6849c7fb2f10c9a8b18a04e4a3f558dba46a72142453685c19c90966bd0ab
       kwargs:
         stage: generator
   - alias: DIFFUSIONTS_KH_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-kh
-      checksum: null
+      checksum: 65cfecf56361072106a45b8ab826f0c88d9782225c5cf312873c69853d29c5ea
       kwargs:
         stage: classifier
   - alias: DIFFUSIONTS_MS_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-ms
-      checksum: null
+      checksum: 4baee662490c7efc3b10c89e65e5f208ceaf3437ab4457aa38075505756d5ab4
       kwargs:
         stage: classifier
   - alias: DIFFUSIONTS_RWTHIGH_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-rw-thigh
-      checksum: null
+      checksum: 57443ff1dda4a71e177f3b92981a37c8258b74316eb63c2af7a598b77280a321
       kwargs:
         stage: classifier
   - alias: DIFFUSIONTS_RWWAIST_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-rw-waist
-      checksum: null
+      checksum: 3db3370402441be71789d530b0fc33d45439749abcd3b53387951e83adc12062
       kwargs:
         stage: classifier
   - alias: DIFFUSIONTS_UCI_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-uci
-      checksum: null
+      checksum: ae42091c913f73a300bad18833b39e89e748b13735d99bcb8fe6862c179f1b71
       kwargs:
         stage: classifier
   - alias: DIFFUSIONTS_WISDM_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: diffusionts-wisdm
-      checksum: null
+      checksum: f2f4fd3edccea27f18537daf4c92befb8564dd1d4ec808c1a289bc581f43cf36
       kwargs:
         stage: classifier
   - alias: TS_LDM_KH_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-kh
-      checksum: null
+      checksum: d8f9783c1d4469269382141a09c8059eafc533c1212ce76389e105b92a6b8625
       kwargs:
         stage: generator
   - alias: TS_LDM_MS_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-ms
-      checksum: null
+      checksum: 5f2c96949f2425d6504a0c03be7cbd3173d8db875523a6368e760d0eae1bbef0
       kwargs:
         stage: generator
   - alias: TS_LDM_RWTHIGH_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-rw-thigh
-      checksum: null
+      checksum: 37f93af23a41b839a5ff20ed785d526c881028ad3503e1e4a462c9c94d4710b0
       kwargs:
         stage: generator
   - alias: TS_LDM_RWWAIST_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-rw-waist
-      checksum: null
+      checksum: 4d810b00846a549034cc48ffc5ea8a204844049ece26f3732b0057815561dd5a
       kwargs:
         stage: generator
   - alias: TS_LDM_UCI_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-uci
-      checksum: null
+      checksum: f9f53fb1371ff5faece8fe2fa5348c4bda3f2b1a8ba653d89375fe6f356a805a
       kwargs:
         stage: generator
   - alias: TS_LDM_WISDM_GENERATOR
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-wisdm
-      checksum: null
+      checksum: a4004240b2c9f7ea69bf3b4e875cfc822d299718f3096ed7c5139b2918395290
       kwargs:
         stage: generator
   - alias: TS_LDM_KH_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-kh
-      checksum: null
+      checksum: 38edff104fcb43fbad19c6b4f76bf5a80623b0c50b04f3eb471852db39903185
       kwargs:
         stage: classifier
   - alias: TS_LDM_MS_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-ms
-      checksum: null
+      checksum: 981ad64a82cdf04a2b060366515556d0bf9fa5a9ebb6a155b7f9e8d9a229ecfc
       kwargs:
         stage: classifier
   - alias: TS_LDM_RWTHIGH_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-rw-thigh
-      checksum: null
+      checksum: 425ed5e18aba9f88565d3c43af62795c014f844a4498a94f5774dfd96ea6adf0
       kwargs:
         stage: classifier
   - alias: TS_LDM_RWWAIST_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-rw-waist
-      checksum: null
+      checksum: 4e046ab2468519baa5f242c42eae6facb204dea7d88b041e34d08f38ec9bb908
       kwargs:
         stage: classifier
   - alias: TS_LDM_UCI_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-uci
-      checksum: null
+      checksum: 6bc27cf73148ee23acfa85cf81af096d0437ab0d990ecbec18290463ba369d5f
       kwargs:
         stage: classifier
   - alias: TS_LDM_WISDM_CLASSIFIER
     versions:
     - repo_id: har-diffusion-representations-2026
       entrypoint: ts_ldm-wisdm
-      checksum: null
+      checksum: 9df261547f1d01dc519284d950d27d6d6b9c3bdb22ebd5098e41369bea314aa5
       kwargs:
         stage: classifier
