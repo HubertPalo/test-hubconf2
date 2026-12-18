@@ -7,6 +7,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-kh
@@ -20,6 +23,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-ms
@@ -33,6 +39,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-rw-thigh
@@ -46,6 +55,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-rw-waist
@@ -59,6 +71,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-uci
@@ -72,6 +87,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-wisdm
@@ -85,6 +103,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-kh
@@ -98,6 +119,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-ms
@@ -111,6 +135,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-rw-thigh
@@ -124,6 +151,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-rw-waist
@@ -137,6 +167,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-uci
@@ -150,6 +183,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-wisdm
@@ -163,6 +199,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-kh
@@ -176,6 +215,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-ms
@@ -189,6 +231,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-rw-thigh
@@ -202,6 +247,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-rw-waist
@@ -215,6 +263,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-uci
@@ -228,6 +279,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-wisdm
@@ -241,6 +295,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-kh
@@ -254,6 +311,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-ms
@@ -267,6 +327,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-rw-thigh
@@ -280,6 +343,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-rw-waist
@@ -293,6 +359,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-uci
@@ -306,6 +375,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-wisdm
@@ -319,6 +391,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-kh
@@ -332,6 +407,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-ms
@@ -345,6 +423,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-rw-thigh
@@ -358,6 +439,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-rw-waist
@@ -371,6 +455,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-uci
@@ -384,6 +471,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-wisdm
@@ -397,6 +487,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-kh
@@ -410,6 +503,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-ms
@@ -423,6 +519,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-rw-thigh
@@ -436,6 +535,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-rw-waist
@@ -449,6 +551,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-uci
@@ -462,6 +567,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-wisdm
@@ -475,6 +583,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-kh
@@ -488,6 +599,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-ms
@@ -501,6 +615,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-rw-thigh
@@ -514,6 +631,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-rw-waist
@@ -527,6 +647,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-uci
@@ -540,6 +663,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: pretrained
     load_mode: [generator, encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-wisdm
@@ -553,6 +679,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-kh
@@ -566,6 +695,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-ms
@@ -579,6 +711,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-rw-thigh
@@ -592,6 +727,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-rw-waist
@@ -605,6 +743,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-uci
@@ -618,6 +759,9 @@ checkpoints:
     ssl_method_id: diffusion
     role: downstream
     load_mode: [encoder, classifier]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-wisdm

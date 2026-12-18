@@ -7,6 +7,9 @@ checkpoints:
     ssl_method_id: diet
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: diet_resnetse5_kh
@@ -21,6 +24,9 @@ checkpoints:
     ssl_method_id: diet
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: diet_resnetse5_uci
@@ -35,6 +41,9 @@ checkpoints:
     ssl_method_id: lfr
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: lfr_imutransformer_kh
@@ -49,6 +58,9 @@ checkpoints:
     ssl_method_id: lfr
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: lfr_imutransformer_rwthigh
@@ -63,6 +75,9 @@ checkpoints:
     ssl_method_id: lfr
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: lfr_imutransformer_rwwaist
@@ -77,6 +92,9 @@ checkpoints:
     ssl_method_id: lfr
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: lfr_resnetse5_ms
@@ -91,6 +109,9 @@ checkpoints:
     ssl_method_id: lfr
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: lfr_ts2vec_ms
@@ -105,6 +126,9 @@ checkpoints:
     ssl_method_id: lfr
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: lfr_tstcc_ms
@@ -119,6 +143,9 @@ checkpoints:
     ssl_method_id: lfr
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: lfr_tstcc_rwthigh
@@ -133,6 +160,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_cnnpff_kh
@@ -147,6 +177,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_cnnpff_ms
@@ -161,6 +194,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_cnnpff_rwthigh
@@ -175,6 +211,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_cnnpff_rwwaist
@@ -189,6 +228,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_cnnpff_uci
@@ -203,6 +245,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_cnnpff_wisdm
@@ -217,6 +262,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_imutransformer_ms
@@ -231,6 +279,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_imutransformer_uci
@@ -245,6 +296,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_imutransformer_wisdm
@@ -259,6 +313,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_resnetse5_rwthigh
@@ -273,6 +330,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_resnetse5_rwwaist
@@ -287,6 +347,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_resnetse5_wisdm
@@ -301,6 +364,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_rnn_kh
@@ -315,6 +381,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_rnn_ms
@@ -329,6 +398,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_rnn_rwthigh
@@ -343,6 +415,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_rnn_rwwaist
@@ -357,6 +432,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_rnn_uci
@@ -371,6 +449,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_rnn_wisdm
@@ -385,6 +466,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_ts2vec_kh
@@ -399,6 +483,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_ts2vec_rwthigh
@@ -413,6 +500,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_ts2vec_rwwaist
@@ -427,6 +517,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_ts2vec_uci
@@ -441,6 +534,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_ts2vec_wisdm
@@ -455,6 +551,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_tstcc_kh
@@ -469,6 +568,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_tstcc_rwwaist
@@ -483,6 +585,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_tstcc_uci
@@ -497,6 +602,9 @@ checkpoints:
     ssl_method_id: tfc
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: tfc_tstcc_wisdm

@@ -135,6 +135,9 @@ checkpoints:
     ssl_method_id: lfr
     role: pretrained
     load_mode: [encoder]
+    computational_cost:
+      macs: null
+      num_parameters: null
     versions:
       - repo_id: benchmarking-encoders-2026
         entrypoint: lfr_ts2vec_ms
@@ -146,11 +149,12 @@ checkpoints:
 
 - `role` describes the checkpoint's training stage (`pretrained` or `downstream`).
 - `load_mode` lists the supported ways of using its weights, such as `encoder`, `generator` or `classifier`.
+- `computational_cost` stores the total multiply-accumulate operations (MACs) and parameter count as raw numbers. Use `null` when a value has not been measured.
 - `repo_id` and `entrypoint` identify the implementation that Torch Hub calls.
 - `kwargs` fixes arguments for a particular alias version. Registered arguments take precedence over caller-provided arguments with the same name.
 - `checksum` stores the model-state SHA-256 fingerprint for verification.
 
-`role`, `load_mode` and entity IDs are catalog metadata. The runtime uses the selected version's repository, entry point, checksum and `kwargs` to load the model.
+`role`, `load_mode`, `computational_cost` and entity IDs are catalog metadata. The runtime uses the selected version's repository, entry point, checksum and `kwargs` to load the model.
 
 ### Versions and verification
 
