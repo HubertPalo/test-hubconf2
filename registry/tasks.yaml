@@ -1,0 +1,8 @@
+# Task IDs describe the problems that the registered datasets can support.
+tasks:
+  har:
+    name: Human Activity Recognition
+    task_type: multiclass_classification
+    domain: human_activity_analysis
+    prediction_target: human_activity
+    description: Recognize human activities from observed data and assign an activity class.

@@ -1,659 +1,565 @@
+# Model Zoo registry. All file paths are relative to this file.
+# Torch Hub reads checkpoint registries from the repositories section.
+schema_version: 1
+registry_files:
+  datasets: registry/datasets.yaml
+  ssl_methods: registry/ssl_methods.yaml
+  models: registry/models.yaml
+  tasks: registry/tasks.yaml
+# Parameters shared by all central Torch Hub aliases. Mapping keys are parameter names.
+common_parameters:
+  version:
+    type: [str, int]
+    description: Selects an alias version. An integer pins the checkpoint to that registered version. Latest selects the last registered version.
+    default: latest
+    accepted:
+      values: [latest]
+      source: registered_versions
+  trust_repo:
+    type: [bool, str]
+    description: True adds the repository to the trusted list, False asks for confirmation, and check prompts when the repository is unfamiliar.
+    default: check
+    accepted:
+      values: [true, false, check]
+  force_reload:
+    type: [bool]
+    description: True refreshes downloaded repository code. False reuses cached code when available.
+    default: false
+    accepted:
+      values: [true, false]
+# Example templates use {{alias}} for the chosen checkpoint alias and {{version}} for a Python literal
+# (an integer or the quoted string "latest"). reference_alias identifies the existing guide example.
+common_examples:
+  - id: list
+    name: List available aliases
+    description: Query the central Torch Hub registry for published checkpoint aliases.
+    language: python
+    code: |-
+      import torch
+
+      aliases = torch.hub.list("HubertPalo/test-hubconf2", trust_repo=True, force_reload=True)
+      print(aliases)
 repositories:
   benchmarking-encoders-2026:
     repository_main: H-IAAC/benchmarking-encoders-ssl-har
-    repository_description: Encoders for the paper "Benchmarking Encoders and Self-Supervised Learning for Smartphone-Based Human Activity Recognition"
-    publisher: IEEEAccess
-    publication_year: 2026
+    repository_description: Encoders for the paper "Benchmarking Encoders and Self-Supervised Learning for Smartphone-Based
+      Human Activity Recognition"
     author_in_charge: Gustavo P. C. P. da Luz (GL)
     tag: benchmarking-encoders
-    paper_title: Benchmarking Encoders and Self-Supervised Learning for Smartphone-Based Human Activity Recognition
+    publication:
+      title: Benchmarking Encoders and Self-Supervised Learning for Smartphone-Based Human Activity Recognition
+      type: journal_article
+      status: published
+      publisher: IEEE
+      venue: IEEE Access
+      year: 2026
+      volume: 14
+      pages: 37451-37475
+      doi: 10.1109/ACCESS.2026.3669412
+      url: https://ieeexplore.ieee.org/document/11417778
+      citation_key: daLuz2026benchmarking
+      authors:
+        - Gustavo P. C. P. da Luz
+        - Darlinne H. P. Soto
+        - Otávio O. Napoli
+        - Anderson Rocha
+        - Levy Boccato
+        - Edson Borin
     extra_parameters:
-    - parameter_name: role
-    - parameter_name: head
+      - parameter_name: role
+      - parameter_name: head
+    parameters:
+      role:
+        type: [str, "None"]
+        description: Selects pretrained or finetuned weights. None initializes the architecture without loading weights. A value registered in checkpoint kwargs takes precedence.
+        default: null
+        accepted:
+          values: [pretrained, finetuned, null]
+      head:
+        type: [bool]
+        description: True returns the backbone with its classification head. False returns the encoder. A value registered in checkpoint kwargs takes precedence.
+        default: false
+        accepted:
+          values: [true, false]
+    load_modes:
+      pretrained:
+        encoder:
+          name: Encoder
+          examples:
+            - id: encoder
+              name: Extract features with an SSL encoder
+              description: Load the selected SSL encoder and extract features from two example DAGHAR windows.
+              language: python
+              reference_alias: LFR_TS2VEC_MS
+              code: |-
+                import torch
+
+                encoder = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                )
+
+                encoder.eval()
+                # A batch of two DAGHAR windows: (batch, channels, samples)
+                windows = torch.randn(2, 6, 60, dtype=torch.float32)
+                with torch.inference_mode():
+                    features = encoder(windows)
+                print(features.shape)
     requirements:
-    - minerva==0.3.10b0
+      - minerva==0.3.10b0
+    title: Benchmarking Encoders
+    research_area: Representation Learning
+    checkpoint_collection: https://zenodo.org/records/19301058
+    benchmark_results: https://h-iaac.github.io/benchmarking-encoders-ssl-har/
+    checkpoint_registry: registry/checkpoints/benchmarking-encoders.yaml
+    
   har-diffusion-representations-2026:
     repository_main: H-IAAC/HAR-Diffusion-Representations:main
-    repository_description: Diffusion models for the preprint "Self-Supervised Diffusion Model Representations for Smartphone Human Activity Recognition"
-    publisher: null
-    publication_year: 2026
+    repository_description: Diffusion models for the preprint "Self-Supervised Diffusion Model Representations for
+      Smartphone Human Activity Recognition"
     author_in_charge: César Ernesto Achahui Vilca (CV)
     tag: har-diffusion-representations
-    paper_title: Self-Supervised Diffusion Model Representations for Smartphone Human Activity Recognition
+    publication:
+      title: Self-Supervised Diffusion Model Representations for Smartphone Human Activity Recognition
+      type: preprint
+      status: submitted
+      publisher: null
+      venue: null
+      year: 2026
+      doi: null
+      url: null
+      citation_key: vilca2026self
+      submission_note: Preprint submitted to Elsevier / Hub for Artificial Intelligence and Cognitive Architectures (H.IAAC)
+      authors:
+        - César Ernesto Achahui Vilca
+        - Darlinne Hubert Palo Soto
+        - Marcelo da Silva Reis
+        - Anderson Rocha
+        - Levy Boccato
+        - Edson Borin
     extra_parameters:
-    - parameter_name: stage
-    - parameter_name: head
-    - parameter_name: custom_encoder
+      - parameter_name: stage
+      - parameter_name: head
+      - parameter_name: custom_encoder
+    parameters:
+      stage:
+        type: [str]
+        description: Selects the pretrained generator or downstream classifier checkpoint. The central registry fixes stage for each registered alias.
+        default: generator
+        accepted:
+          values: [generator, classifier]
+      head:
+        type: [bool]
+        description: For classifier checkpoints, True returns the model with its classification head and False returns the backbone. True is supported only for stage classifier.
+        default: false
+        accepted:
+          values: [true, false]
+      custom_encoder:
+        type: [dict, "None"]
+        description: For generator checkpoints, an options dictionary builds an encoder from the pretrained model. None returns the generator.
+        default: null
+        accepted:
+          values: [null]
+          description: Dictionary containing the custom encoder properties below.
+        properties:
+          diffusion_timestep:
+            type: [int]
+            description: Diffusion timestep used during feature extraction.
+            default: 0
+            accepted:
+              min: 0
+              max: 999
+          encoder_depth:
+            type: [int, str, "None"]
+            description: Selects an internal feature block using a native block index, numeric string, or percentage mapped to the architecture's blocks.
+            default: null
+            accepted:
+              values: ["25%", "50%", "75%", "100%", null]
+              description: A valid native block index as an integer or numeric string is also accepted.
+          pass_strategy:
+            type: [str]
+            description: Controls feature extraction with a single pass or a double pass.
+            default: single
+            accepted:
+              values: [single, double]
+      device:
+        type: [str, torch.device]
+        description: Places the model on a PyTorch device. Auto selects CUDA when available and CPU otherwise.
+        default: cpu
+        accepted:
+          examples: [cpu, cuda, 'cuda:0', auto]
+          description: Any supported PyTorch device string or torch.device instance.
+    load_modes:
+      pretrained:
+        generator:
+          name: Generator
+          examples:
+            - id: generator
+              name: Load a diffusion generator
+              description: Load the selected pretrained diffusion generator and inspect its type.
+              language: python
+              reference_alias: DIFFWAVE_MS_GENERATOR
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                generator = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    device=device,
+                )
+
+                print(type(generator).__name__)
+            - id: generate_diffwave
+              name: Generate synthetic signals with DiffWave
+              description: Sample two unconditional 60-step signals.
+              language: python
+              model_ids: [diffwave]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                generator = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    device=device,
+                )
+
+                torch.manual_seed(42)
+                with torch.no_grad():
+                    signals = generator.sample(batch_size=2, segment_length=60, condition=None)
+                print("Generated signals:", signals.shape)
+            - id: generate_biodiffusion
+              name: Generate synthetic signals with BioDiffusion
+              description: Sample two unconditional inertial signals.
+              language: python
+              model_ids: [biodiffusion]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                generator = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    device=device,
+                )
+
+                torch.manual_seed(42)
+                with torch.no_grad():
+                    signals = generator.sample(batch_size=2, activity=-1)
+                print("Generated signals:", signals.shape)
+            - id: generate_diffusionts
+              name: Generate synthetic signals with DiffusionTS
+              description: Generate two time series using the native diffusion sampler.
+              language: python
+              model_ids: [diffusionts]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                generator = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    device=device,
+                )
+
+                torch.manual_seed(42)
+                with torch.no_grad():
+                    signals = generator.generate_mts(batch_size=2)
+                print("Generated signals:", signals.shape)
+            - id: generate_ts_ldm
+              name: Generate synthetic signals with TS-LDM
+              description: Sample and decode two signals using the latent diffusion sampler.
+              language: python
+              model_ids: [ts_ldm]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                generator = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    device=device,
+                )
+
+                torch.manual_seed(42)
+                with torch.no_grad():
+                    signals = generator.sample(batch_size=2, use_ema=True, verbose=False)
+                print("Generated signals:", signals.shape)
+        encoder:
+          name: Encoder
+          examples:
+            - id: features
+              name: Extract diffusion features
+              description: Extract features from two signals in (batch, channels, time) layout using the configurable
+                diffusion encoder.
+              language: python
+              reference_alias: BIODIFFUSION_MS_GENERATOR
+              model_ids: [diffwave, biodiffusion, ts_ldm]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                encoder = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    custom_encoder={
+                        "diffusion_timestep": 0,
+                        "encoder_depth": "50%",
+                        "pass_strategy": "single",
+                    },
+                    device=device,
+                )
+
+                x = torch.randn(2, 6, 60, device=device)
+                with torch.inference_mode():
+                    print("Encoder features:", encoder(x).shape)
+            - id: features_diffusionts
+              name: Extract DiffusionTS features
+              description: Extract features from two signals in (batch, time, channels) layout.
+              language: python
+              model_ids: [diffusionts]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                encoder = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    custom_encoder={
+                        "diffusion_timestep": 0,
+                        "encoder_depth": "50%",
+                        "pass_strategy": "single",
+                    },
+                    device=device,
+                )
+
+                x = torch.randn(2, 60, 6, device=device)
+                with torch.inference_mode():
+                    print("Encoder features:", encoder(x).shape)
+      downstream:
+        encoder:
+          name: Encoder
+          examples:
+            - id: backbone
+              name: Load a classifier backbone
+              description: Load the trained backbone and extract features from signals in (batch, time, channels) layout.
+              language: python
+              reference_alias: DIFFUSIONTS_KH_CLASSIFIER
+              model_ids: [diffusionts]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                backbone = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    head=False,
+                    device=device,
+                )
+
+                x = torch.randn(2, 60, 6, device=device)
+                with torch.inference_mode():
+                    print("Backbone features:", backbone(x).shape)
+            - id: backbone_channels_first
+              name: Load a classifier backbone
+              description: Extract features from signals in (batch, channels, time) layout with the trained backbone.
+              language: python
+              model_ids: [diffwave, biodiffusion, ts_ldm]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                backbone = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    head=False,
+                    device=device,
+                )
+
+                x = torch.randn(2, 6, 60, device=device)
+                with torch.inference_mode():
+                    print("Backbone features:", backbone(x).shape)
+        classifier:
+          name: Classifier
+          examples:
+            - id: load_classifier
+              name: Load a classifier
+              description: Load the trained classifier with its classification head and inspect its type.
+              language: python
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                classifier = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    head=True,
+                    device=device,
+                )
+
+                print(type(classifier).__name__)
+            - id: classifier
+              name: Run a classifier
+              description: Get classification logits with signals in (batch, time, channels) layout.
+              language: python
+              reference_alias: DIFFUSIONTS_MS_CLASSIFIER
+              model_ids: [diffusionts]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                classifier = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    head=True,
+                    device=device,
+                )
+
+                x = torch.randn(2, 60, 6, device=device)
+                with torch.inference_mode():
+                    print("Classifier logits:", classifier(x).shape)
+            - id: classifier_channels_first
+              name: Run a classifier
+              description: Get classification logits with signals in (batch, channels, time) layout.
+              language: python
+              model_ids: [diffwave, biodiffusion, ts_ldm]
+              code: |-
+                import torch
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+
+                classifier = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    head=True,
+                    device=device,
+                )
+
+                x = torch.randn(2, 6, 60, device=device)
+                with torch.inference_mode():
+                    print("Classifier logits:", classifier(x).shape)
+            - id: finetune
+              name: Fine-tune a WISDM classifier
+              description: Continue training a DiffusionTS WISDM classifier for one epoch using the local standardized
+                dataset splits.
+              language: python
+              reference_alias: DIFFUSIONTS_WISDM_CLASSIFIER
+              model_ids: [diffusionts]
+              dataset_ids: [daghar_wisdm]
+              requirements: [lightning, torchmetrics]
+              code: |-
+                from pathlib import Path
+
+                import lightning as L
+                import torch
+                from torchmetrics import Accuracy, F1Score
+
+                from minerva.data.data_modules.har import MultiModalHARSeriesDataModule
+                from minerva.pipelines.lightning_pipeline import SimpleLightningPipeline
+                from minerva.transforms.transpose_transform import TransposeTransform
+
+                # Set this to the directory containing the WISDM CSV splits.
+                dataset_dir = Path("path/to/standardized_view/WISDM")
+                data = MultiModalHARSeriesDataModule(
+                    data_path=dataset_dir,
+                    feature_prefixes=["accel-x", "accel-y", "accel-z", "gyro-x", "gyro-y", "gyro-z"],
+                    label="standard activity code",
+                    features_as_channels=True,
+                    cast_to="float32",
+                    transforms=[TransposeTransform(dim0=0, dim1=1)],
+                    batch_size=64,
+                    predict_split="test",
+                    drop_last=False,
+                )
+                data.num_workers = 0
+
+                device = "cuda" if torch.cuda.is_available() else "cpu"
+                model = torch.hub.load(
+                    "HubertPalo/test-hubconf2",
+                    "{{alias}}",
+                    head=True,
+                    trust_repo=True,
+                    force_reload=True,
+                    version={{version}},
+                    device=device,
+                )
+                model.freeze_backbone = False
+                model.learning_rate = 1e-4
+
+                trainer = L.Trainer(
+                    accelerator="gpu" if device == "cuda" else "cpu",
+                    devices=1,
+                    max_epochs=1,
+                    logger=False,
+                    enable_checkpointing=False,
+                )
+                pipeline = SimpleLightningPipeline(
+                    model=model,
+                    trainer=trainer,
+                    classification_metrics={
+                        "accuracy": Accuracy(task="multiclass", num_classes=6),
+                        "f1_macro": F1Score(task="multiclass", num_classes=6, average="macro"),
+                    },
+                    seed=42,
+                    save_run_status=False,
+                )
+                pipeline.run(data=data, task="fit")
+                results = pipeline.run(data=data, task="evaluate")
+                print(results["classification"])
     requirements:
-    - minerva==0.3.11b0
-models:
-# ----------------------------------------------------------------------------------------------------------------------
-# Models from "Benchmarking Encoders and Self-Supervised Learning for Smartphone-Based Human Activity Recognition"
-# ----------------------------------------------------------------------------------------------------------------------
-  - alias: DIET_RESNETSE5_KH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: diet_resnetse5_kh
-      checksum: 8bf7ade99200a62d97e3521b12cc9ca437fb38e2a3d9577bc800069ff55c3a84
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: DIET_RESNETSE5_UCI
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: diet_resnetse5_uci
-      checksum: 939657016672808e83640daa21b65babeb8cb869943032b3f139462161b2c8a3
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: LFR_IMUTRANSFORMER_KH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: lfr_imutransformer_kh
-      checksum: d619099889084813a3f6651aaa7fe7a94c6fcbfdfcd1827a13ef35438a85cfd8
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: LFR_IMUTRANSFORMER_RWTHIGH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: lfr_imutransformer_rwthigh
-      checksum: 4dcb11abf0823575bc3b512766fc2598c65d95364297f35e32db1e868a4dda68
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: LFR_IMUTRANSFORMER_RWWAIST
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: lfr_imutransformer_rwwaist
-      checksum: f118aeb182a49b0ee6241182e7e5e8e40de2345382e5e48ae7ba3c5088fa558f
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: LFR_RESNETSE5_MS
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: lfr_resnetse5_ms
-      checksum: 3618083d179f5c108e8895cc57415bf1afdc8ad3c58eb5291b581df6371c89e3
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: LFR_TS2VEC_MS
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: lfr_ts2vec_ms
-      checksum: 9e397bfc320a227f5ade9232d2288f1a7e5c21cdd71ae2da77aefb57eaae3b2c
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: LFR_TSTCC_MS
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: lfr_tstcc_ms
-      checksum: 959861347c9642f1d2d45e385c88cb9409674e78d6ba44315f3c177c5a8850fa
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: LFR_TSTCC_RWTHIGH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: lfr_tstcc_rwthigh
-      checksum: ddb5b14dd79575bd9a69448b1a5d5f91452adc4d2b47da095fc28daafc7087ed
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_CNNPFF_KH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_cnnpff_kh
-      checksum: 274aa5c633c05e78975a349914c8e47fa2bf3d51bd3f5f94dda5ea3f194a3317
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_CNNPFF_MS
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_cnnpff_ms
-      checksum: 8de42b18002b93242ac97a4ed24b04b7a13d89809ced734afaf039a9ba26a932
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_CNNPFF_RWTHIGH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_cnnpff_rwthigh
-      checksum: 6ec5d15e988b41310f2362e43d9eff59f7deee304bf0ea4d84a98c36c42476ac
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_CNNPFF_RWWAIST
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_cnnpff_rwwaist
-      checksum: d6897f905dd9232a33487a6a37fb255c85674aa97d43615822eb3bc7ab04a31f
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_CNNPFF_UCI
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_cnnpff_uci
-      checksum: 08cd7a82c1aa0771e2bf3cc47d4ddc1e3982bb5320e743dc0949fd8e488b333f
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_CNNPFF_WISDM
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_cnnpff_wisdm
-      checksum: db662fc4ffd5dd81c526ae95c9128a6821073d1bbd9d43743ea81f488ab09167
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_IMUTRANSFORMER_MS
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_imutransformer_ms
-      checksum: 7f81fb7042124c4624cd97bc52b22e810ab887e4293923ca7bad09311c41bcdd
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_IMUTRANSFORMER_UCI
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_imutransformer_uci
-      checksum: 5cce7ac2a611cfb5737967af2f486527d1ce052c0eb3d55173330fb896be5524
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_IMUTRANSFORMER_WISDM
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_imutransformer_wisdm
-      checksum: bf9dabb30a091fa142cd9ffaeb0a51c0fff2c14aa19a9466aceb3496b3174ddd
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_RESNETSE5_RWTHIGH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_resnetse5_rwthigh
-      checksum: adeaf32f984bdb95d0f4e46a5c0e1ac6cedf891c9b7dc7a938ddfb1a3ca501b9
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_RESNETSE5_RWWAIST
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_resnetse5_rwwaist
-      checksum: 6f0a854b77437cc1eddc1fdfc8e5c56d4844c21a08d38207c04ae433881d8021
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_RESNETSE5_WISDM
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_resnetse5_wisdm
-      checksum: 0c95c3b5cc01a954fd06923f2693b12b60577a2896dc58540a5a4c46566b8f36
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_RNN_KH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_rnn_kh
-      checksum: 628ba25f3508d4f4a573beb4c1b576365d8343abfeaeb7affabe8b43d1b18357
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_RNN_MS
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_rnn_ms
-      checksum: 7732150cd30a65f6e1f84700ef9331000dad4f24548774d6da1b8ed331f48564
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_RNN_RWTHIGH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_rnn_rwthigh
-      checksum: 6dee4362c32abcdf4c083fd2f166f89255fc3b994db44676ee241b1f4b5144f1
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_RNN_RWWAIST
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_rnn_rwwaist
-      checksum: 17d46f6d25fc5a464719bfe51d678f18b2b0fb7482541944c1edf6881ad467a6
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_RNN_UCI
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_rnn_uci
-      checksum: e9b341ad8d4eebf52cb3ea9a6e9df3bd5cabd28e3240931203ded0d77acc9c2a
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_RNN_WISDM
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_rnn_wisdm
-      checksum: 0844aee00eefffb79f75fb755433beb07536799bbefdf605a3b727676ff57e45
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_TS2VEC_KH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_ts2vec_kh
-      checksum: 3c38e50d0c486dfccc495f27762c4d4c5ab0ee6a148cc5683960a26d3f2e4b92
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_TS2VEC_RWTHIGH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_ts2vec_rwthigh
-      checksum: 8b2b9cbeba5458ff682f48e44536596f0f4eb605f49d073671332dc644f9589a
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_TS2VEC_RWWAIST
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_ts2vec_rwwaist
-      checksum: 31f65b124bb0e4689f7ee631d2d498044a837c132845cb06f6b0cee74652d431
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_TS2VEC_UCI
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_ts2vec_uci
-      checksum: afa074d2faa69d4072503a67fe1d2fd1fc9d5795a113c8c9ce98fe3e4140392d
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_TS2VEC_WISDM
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_ts2vec_wisdm
-      checksum: 22df8f2e93a5550bc3baaf6281ba350626c3e5c38c48391c5b12af59f66ab3f9
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_TSTCC_KH
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_tstcc_kh
-      checksum: e49ac4c7325cd875356b392de491adb03d499037b62efb257acf7f5c6445ac47
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_TSTCC_RWWAIST
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_tstcc_rwwaist
-      checksum: ea038e5b64a05511ce6e36546a60d96dd47fa6578cd02097f8b31b452f3dd0a4
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_TSTCC_UCI
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_tstcc_uci
-      checksum: fe74d1eeebdb8caf306c2d212ce0caaf9f61f0fd378c29a2426f9bac58180e62
-      kwargs:
-        role: pretrained
-        head: false
-  - alias: TFC_TSTCC_WISDM
-    versions:
-    - repo_id: benchmarking-encoders-2026
-      entrypoint: tfc_tstcc_wisdm
-      checksum: 897758f8d6618de6126915795ec555bc79c3e1b40cfafc70364e72e2ad99f7fb
-      kwargs:
-        role: pretrained
-        head: false
-# ----------------------------------------------------------------------------------------------------------------------
-# Models from "Self-Supervised Diffusion Model Representations for Smartphone Human Activity Recognition"
-# ----------------------------------------------------------------------------------------------------------------------
-  - alias: DIFFWAVE_KH_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-kh
-      checksum: 3846bb734741ac38b7aa2afbfd53c490961b85cb07a45d180102b9dca2f6e364
-      kwargs:
-        stage: generator
-  - alias: DIFFWAVE_MS_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-ms
-      checksum: 0397ae4ca711f861639c61e9e55e9a2c9fbccc30cc4b9a18d9bb52dcfd9bb0d3
-      kwargs:
-        stage: generator
-  - alias: DIFFWAVE_RWTHIGH_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-rw-thigh
-      checksum: 70a46287f80b640793315363373e1ad2ca9d68a966f612609fe8b8f59d88c52d
-      kwargs:
-        stage: generator
-  - alias: DIFFWAVE_RWWAIST_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-rw-waist
-      checksum: edf7c5c9209521ef38b9993c625edb8811f8375be5241684f2a42a95bd35b49b
-      kwargs:
-        stage: generator
-  - alias: DIFFWAVE_UCI_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-uci
-      checksum: 30ceb840e0e399f42e3bc06ae1c163421fb96a49616128d2a8307563fcc83c78
-      kwargs:
-        stage: generator
-  - alias: DIFFWAVE_WISDM_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-wisdm
-      checksum: 36e941094eccd3b00bb4911f3cac78d1052355ef2e9958a6dd9889593a309563
-      kwargs:
-        stage: generator
-  - alias: DIFFWAVE_KH_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-kh
-      checksum: a06ea0730b60e0c8a20b25467e86c795da2d143740b63438171f7f014a2a2cb7
-      kwargs:
-        stage: classifier
-  - alias: DIFFWAVE_MS_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-ms
-      checksum: 5c6aa23df207a61423086f9b236b104fb455f7ab3f9af0ca9d7947fe32ede664
-      kwargs:
-        stage: classifier
-  - alias: DIFFWAVE_RWTHIGH_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-rw-thigh
-      checksum: 87f74be9c9e3d2ad9dca67d6dd39b32c0ea06233b70d0bf1b05d8c512f7228c6
-      kwargs:
-        stage: classifier
-  - alias: DIFFWAVE_RWWAIST_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-rw-waist
-      checksum: 4eb8a2eeb2f2a380358bada2adb4c5019e4fd7d87ed5e00f45402abf4866dcce
-      kwargs:
-        stage: classifier
-  - alias: DIFFWAVE_UCI_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-uci
-      checksum: 926efccb9d3509ca8324e652872ad68588dedc597442c5bbce5ba87ca3d899af
-      kwargs:
-        stage: classifier
-  - alias: DIFFWAVE_WISDM_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffwave-wisdm
-      checksum: 548a56b197fa0a1c726643ee2ae61fcd99849c8694065957bd38e5ba6b0b2ae6
-      kwargs:
-        stage: classifier
-  - alias: BIODIFFUSION_KH_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-kh
-      checksum: 62c200164b3527412c239e52d38ea1d412ddfc7296cf5aff248d692964d0d482
-      kwargs:
-        stage: generator
-  - alias: BIODIFFUSION_MS_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-ms
-      checksum: 06c7a077bdda45ce0637ecf0f7a2594240ebad0f03b9424b1edb31a5bc0f8a3f
-      kwargs:
-        stage: generator
-  - alias: BIODIFFUSION_RWTHIGH_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-rw-thigh
-      checksum: e8bba3eaba08efe2da46be9a3420590d7488acaf9256c43ec0ac738cd2a134e9
-      kwargs:
-        stage: generator
-  - alias: BIODIFFUSION_RWWAIST_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-rw-waist
-      checksum: 9b36a820146cec1235a5f302e7a18cb278a7717af1855c03f4d4f388c66441be
-      kwargs:
-        stage: generator
-  - alias: BIODIFFUSION_UCI_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-uci
-      checksum: 0749257e9eac7a663b329d1e75580ace8b9b5c8e4177ababe5ef968145ed6a25
-      kwargs:
-        stage: generator
-  - alias: BIODIFFUSION_WISDM_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-wisdm
-      checksum: 18c36480fdbccf2a11b987d227ed9f6840f4730e456b8d85b405dcf8f57741ba
-      kwargs:
-        stage: generator
-  - alias: BIODIFFUSION_KH_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-kh
-      checksum: 0f01823319a3cb58179dc6ff767b644ec7a4ceb24bddefde0936ddeb3a133027
-      kwargs:
-        stage: classifier
-  - alias: BIODIFFUSION_MS_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-ms
-      checksum: 1cd193054b0327a8e86acfb569f941fe269e4c5d5f340a6b7f16c82f9b58c518
-      kwargs:
-        stage: classifier
-  - alias: BIODIFFUSION_RWTHIGH_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-rw-thigh
-      checksum: 37a248f7d1752d22d8268caab485cd4b60efebf637cdfe2b0f0bb688040bc568
-      kwargs:
-        stage: classifier
-  - alias: BIODIFFUSION_RWWAIST_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-rw-waist
-      checksum: 6f999547610d86411d2e1ef35fdb2306128fd1d86e87314cbc8744fadd0099c0
-      kwargs:
-        stage: classifier
-  - alias: BIODIFFUSION_UCI_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-uci
-      checksum: 43b700cab42d8988b3746d730c0a7f7b00c2cf0d020ce35c917a81df163b9551
-      kwargs:
-        stage: classifier
-  - alias: BIODIFFUSION_WISDM_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: biodiffusion-wisdm
-      checksum: a654f69efd7344801a6ea4ad84c78b7f9f56f4e9a7f4cf9288347ed24792c460
-      kwargs:
-        stage: classifier
-  - alias: DIFFUSIONTS_KH_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-kh
-      checksum: c9b9bf94325a9852dc0e30a89337d513bbcb45f25563aaded0f7d8e61b88731e
-      kwargs:
-        stage: generator
-  - alias: DIFFUSIONTS_MS_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-ms
-      checksum: 8a996a1c0956d215bc682ca4c0d82a3ee97e176ec5fcc5157235d6a5267a8a7c
-      kwargs:
-        stage: generator
-  - alias: DIFFUSIONTS_RWTHIGH_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-rw-thigh
-      checksum: 9dadd301fd853bd54df994d00846be031ef301b03dd3caaeb8e6205465b6b93e
-      kwargs:
-        stage: generator
-  - alias: DIFFUSIONTS_RWWAIST_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-rw-waist
-      checksum: 9edbeb5bdb304557d0775bfa2782819f4106eec88925ed86e992b4706a2b6f85
-      kwargs:
-        stage: generator
-  - alias: DIFFUSIONTS_UCI_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-uci
-      checksum: 681865458ed5660b56495e93f405363e9dc04c72878ea6f0c1ae3514683175c0
-      kwargs:
-        stage: generator
-  - alias: DIFFUSIONTS_WISDM_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-wisdm
-      checksum: fed6849c7fb2f10c9a8b18a04e4a3f558dba46a72142453685c19c90966bd0ab
-      kwargs:
-        stage: generator
-  - alias: DIFFUSIONTS_KH_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-kh
-      checksum: 65cfecf56361072106a45b8ab826f0c88d9782225c5cf312873c69853d29c5ea
-      kwargs:
-        stage: classifier
-  - alias: DIFFUSIONTS_MS_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-ms
-      checksum: 4baee662490c7efc3b10c89e65e5f208ceaf3437ab4457aa38075505756d5ab4
-      kwargs:
-        stage: classifier
-  - alias: DIFFUSIONTS_RWTHIGH_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-rw-thigh
-      checksum: 57443ff1dda4a71e177f3b92981a37c8258b74316eb63c2af7a598b77280a321
-      kwargs:
-        stage: classifier
-  - alias: DIFFUSIONTS_RWWAIST_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-rw-waist
-      checksum: 3db3370402441be71789d530b0fc33d45439749abcd3b53387951e83adc12062
-      kwargs:
-        stage: classifier
-  - alias: DIFFUSIONTS_UCI_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-uci
-      checksum: ae42091c913f73a300bad18833b39e89e748b13735d99bcb8fe6862c179f1b71
-      kwargs:
-        stage: classifier
-  - alias: DIFFUSIONTS_WISDM_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: diffusionts-wisdm
-      checksum: f2f4fd3edccea27f18537daf4c92befb8564dd1d4ec808c1a289bc581f43cf36
-      kwargs:
-        stage: classifier
-  - alias: TS_LDM_KH_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-kh
-      checksum: d8f9783c1d4469269382141a09c8059eafc533c1212ce76389e105b92a6b8625
-      kwargs:
-        stage: generator
-  - alias: TS_LDM_MS_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-ms
-      checksum: 5f2c96949f2425d6504a0c03be7cbd3173d8db875523a6368e760d0eae1bbef0
-      kwargs:
-        stage: generator
-  - alias: TS_LDM_RWTHIGH_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-rw-thigh
-      checksum: 37f93af23a41b839a5ff20ed785d526c881028ad3503e1e4a462c9c94d4710b0
-      kwargs:
-        stage: generator
-  - alias: TS_LDM_RWWAIST_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-rw-waist
-      checksum: 4d810b00846a549034cc48ffc5ea8a204844049ece26f3732b0057815561dd5a
-      kwargs:
-        stage: generator
-  - alias: TS_LDM_UCI_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-uci
-      checksum: f9f53fb1371ff5faece8fe2fa5348c4bda3f2b1a8ba653d89375fe6f356a805a
-      kwargs:
-        stage: generator
-  - alias: TS_LDM_WISDM_GENERATOR
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-wisdm
-      checksum: a4004240b2c9f7ea69bf3b4e875cfc822d299718f3096ed7c5139b2918395290
-      kwargs:
-        stage: generator
-  - alias: TS_LDM_KH_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-kh
-      checksum: 38edff104fcb43fbad19c6b4f76bf5a80623b0c50b04f3eb471852db39903185
-      kwargs:
-        stage: classifier
-  - alias: TS_LDM_MS_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-ms
-      checksum: 981ad64a82cdf04a2b060366515556d0bf9fa5a9ebb6a155b7f9e8d9a229ecfc
-      kwargs:
-        stage: classifier
-  - alias: TS_LDM_RWTHIGH_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-rw-thigh
-      checksum: 425ed5e18aba9f88565d3c43af62795c014f844a4498a94f5774dfd96ea6adf0
-      kwargs:
-        stage: classifier
-  - alias: TS_LDM_RWWAIST_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-rw-waist
-      checksum: 4e046ab2468519baa5f242c42eae6facb204dea7d88b041e34d08f38ec9bb908
-      kwargs:
-        stage: classifier
-  - alias: TS_LDM_UCI_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-uci
-      checksum: 6bc27cf73148ee23acfa85cf81af096d0437ab0d990ecbec18290463ba369d5f
-      kwargs:
-        stage: classifier
-  - alias: TS_LDM_WISDM_CLASSIFIER
-    versions:
-    - repo_id: har-diffusion-representations-2026
-      entrypoint: ts_ldm-wisdm
-      checksum: 9df261547f1d01dc519284d950d27d6d6b9c3bdb22ebd5098e41369bea314aa5
-      kwargs:
-        stage: classifier
+      - minerva==0.3.11b0
+    title: HAR Diffusion Representations
+    research_area: Representation Learning
+    checkpoint_collection: https://zenodo.org/records/23174382
+    checkpoint_registry: registry/checkpoints/har-diffusion.yaml

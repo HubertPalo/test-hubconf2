@@ -1,0 +1,56 @@
+# Mapping keys identify the registered dataset variants. Collections define the data profile.
+dataset_collections:
+  daghar:
+    name: DAGHAR
+    description: Standardized benchmark of smartphone-based human activity recognition datasets.
+    repository_url: https://github.com/H-IAAC/DAGHAR
+    data_url: https://zenodo.org/records/13987073
+    data_profile:
+      id: daghar_imu_60
+      name: DAGHAR Standardized View
+      modality: time_series
+      data_type: inertial_sensor_signals
+      description: Windowed triaxial accelerometer and gyroscope measurements with standardized activity labels.
+      sensors: [accelerometer, gyroscope]
+      channels: [accel-x, accel-y, accel-z, gyro-x, gyro-y, gyro-z]
+      window_samples: 60
+      dtype: float32
+      label_column: standard activity code
+      num_classes: 6
+datasets:
+  daghar_kuhar:
+    name: KuHar
+    code: KH
+    collection_id: daghar
+    data_types: [inertial_sensor_signals]
+    task_ids: [har]
+  daghar_motionsense:
+    name: MotionSense
+    code: MS
+    collection_id: daghar
+    data_types: [inertial_sensor_signals]
+    task_ids: [har]
+  daghar_realworld_thigh:
+    name: RealWorld Thigh
+    code: RWTHIGH
+    collection_id: daghar
+    data_types: [inertial_sensor_signals]
+    task_ids: [har]
+  daghar_realworld_waist:
+    name: RealWorld Waist
+    code: RWWAIST
+    collection_id: daghar
+    data_types: [inertial_sensor_signals]
+    task_ids: [har]
+  daghar_uci_har:
+    name: UCI-HAR
+    code: UCI
+    collection_id: daghar
+    data_types: [inertial_sensor_signals]
+    task_ids: [har]
+  daghar_wisdm:
+    name: WISDM
+    code: WISDM
+    collection_id: daghar
+    data_types: [inertial_sensor_signals]
+    task_ids: [har]

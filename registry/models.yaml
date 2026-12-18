@@ -1,0 +1,70 @@
+# Model type describes the model's function. Architecture type and features describe its neural network.
+# IDs are independent of repositories, datasets, SSL methods and checkpoint roles.
+models:
+  ts2vec:
+    name: TS2Vec
+    model_type: encoder
+    architecture_type: cnn
+    architecture_features: [conv1d, dilated_convolutions, residual_blocks]
+    description: Temporal encoder with dilated one-dimensional convolutions and residual connections.
+  cnnpff:
+    name: CNN-PFF
+    model_type: encoder
+    architecture_type: cnn
+    architecture_features: [conv2d, parallel_branches, feature_fusion]
+    description: Multi-branch convolutional encoder that combines features through a shared convolutional network.
+  resnetse5:
+    name: ResNet-SE-5
+    model_type: encoder
+    architecture_type: cnn
+    architecture_features: [conv1d, residual_blocks, squeeze_and_excitation]
+    description: One-dimensional residual encoder with five squeeze-and-excitation blocks.
+  rnn:
+    name: RNN
+    model_type: encoder
+    architecture_type: rnn
+    architecture_features: [gru, bidirectional, linear_projection]
+    description: Bidirectional GRU encoder with a linear projection of its recurrent features.
+  imutransformer:
+    name: IMU Transformer
+    model_type: encoder
+    architecture_type: transformer
+    architecture_features: [self_attention, convolutional_projection, positional_embeddings]
+    description: Transformer encoder with convolutional input projections and positional embeddings for IMU signals.
+  tstcc:
+    name: TS-TCC
+    model_type: encoder
+    architecture_type: cnn
+    architecture_features: [conv1d, max_pooling, linear_projection]
+    description: One-dimensional convolutional encoder used in the TS-TCC architecture.
+  diffwave:
+    name: DiffWave
+    model_type: diffusion_model
+    architecture_type: cnn
+    architecture_features: [conv1d, dilated_convolutions, residual_blocks, skip_connections, gated_activations]
+    description: Diffusion denoiser built from dilated residual convolutional blocks with gated activations and skip connections.
+  biodiffusion:
+    name: BioDiffusion
+    model_type: diffusion_model
+    architecture_type: unet
+    architecture_features: [conv1d, residual_blocks, attention, skip_connections]
+    description: One-dimensional U-Net diffusion denoiser with residual blocks and attention across multiple resolutions.
+  diffusionts:
+    name: DiffusionTS
+    model_type: diffusion_model
+    architecture_type: transformer
+    architecture_features: [encoder_decoder, attention, trend_seasonal_decomposition]
+    description: Transformer-based diffusion model with encoder-decoder architecture and time-series trend and seasonal decomposition.
+  ts_ldm:
+    name: TS-LDM
+    model_type: diffusion_model
+    architecture_type: unet
+    architecture_features: [conv1d, residual_blocks, attention, skip_connections, latent_space]
+    description: Latent diffusion model with a one-dimensional U-Net denoiser and a shared variational autoencoder.
+  ts_ldm_vae:
+    name: TS-LDM VAE
+    model_type: autoencoder
+    architecture_type: cnn
+    architecture_features: [conv1d, residual_blocks, attention, variational_latent_space]
+    auxiliary: true
+    description: Shared convolutional variational autoencoder that maps time-series signals to latent representations for TS-LDM.

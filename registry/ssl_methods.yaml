@@ -1,0 +1,22 @@
+# Mapping keys are stable IDs. Methods describe pretraining; downstream checkpoints retain their original SSL method.
+ssl_methods:
+  diet:
+    name: DIET
+    learning_paradigm: self_supervised
+    description: Uses training sample indices as self-supervised targets.
+  lfr:
+    name: LFR
+    full_name: Learn from Randomness
+    learning_paradigm: self_supervised
+    description: Pretraining method implemented by the LearnFromRandomnessModel in Minerva.
+  tfc:
+    name: TF-C
+    full_name: Time-Frequency Consistency
+    learning_paradigm: self_supervised
+    description: Learns representations using both time-domain and frequency-domain encoders.
+  diffusion:
+    name: Denoising Diffusion
+    learning_paradigm: self_supervised
+    objective: denoising
+    description: Unconditional denoising diffusion pretraining, with representations extracted from internal model
+      features.

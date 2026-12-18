@@ -36,8 +36,8 @@ def _verify_model(model, checksum):
         sha256.update(tensor.numpy().tobytes())
     return sha256.hexdigest() == checksum
 
-def _load_config():
-    with _CONFIG_PATH.open(encoding="utf-8") as f:
+def _load_config(path=_CONFIG_PATH):
+    with path.open(encoding="utf-8") as f:
         return _yaml.safe_load(f) or {}
 
 def _make_entrypoint(repositories_config, model_config):
@@ -69,8 +69,11 @@ def _make_entrypoint(repositories_config, model_config):
 def _register_models():
     config = _load_config()
 
-    model_configs = config.get("models", [])
-    repos_configs = config.get("repositories", [])
+    repos_configs = config.get("repositories", {})
+    model_configs = []
+    for repository in repos_configs.values():
+        checkpoint_path = _CONFIG_PATH.parent / repository["checkpoint_registry"]
+        model_configs.extend(_load_config(checkpoint_path).get("checkpoints", []))
 
     for model_config in model_configs:
         alias = model_config.get("alias", "")
