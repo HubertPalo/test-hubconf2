@@ -8,8 +8,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 1333760
+      num_parameters: 1314054
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-kh
@@ -24,8 +24,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 1333760
+      num_parameters: 1314054
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-ms
@@ -40,8 +40,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 1333760
+      num_parameters: 1314054
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-rw-thigh
@@ -56,8 +56,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 1333760
+      num_parameters: 1314054
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-rw-waist
@@ -72,8 +72,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 1333760
+      num_parameters: 1314054
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-uci
@@ -88,8 +88,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 1333760
+      num_parameters: 1314054
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-wisdm
@@ -104,8 +104,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 2415104
+      num_parameters: 2397894
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-kh
@@ -120,8 +120,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 2644480
+      num_parameters: 2627718
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-ms
@@ -136,8 +136,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 819200
+      num_parameters: 821184
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-rw-thigh
@@ -152,8 +152,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 819200
+      num_parameters: 821184
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-rw-waist
@@ -168,8 +168,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 1081344
+      num_parameters: 1083840
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-uci
@@ -184,8 +184,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 1310720
+      num_parameters: 1313664
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffwave-wisdm
@@ -200,8 +200,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 16453632
+      num_parameters: 2129542
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-kh
@@ -216,8 +216,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 16453632
+      num_parameters: 2129542
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-ms
@@ -232,8 +232,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 16453632
+      num_parameters: 2129542
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-rw-thigh
@@ -248,8 +248,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 16453632
+      num_parameters: 2129542
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-rw-waist
@@ -264,8 +264,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 16453632
+      num_parameters: 2129542
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-uci
@@ -280,8 +280,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 16453632
+      num_parameters: 2129542
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-wisdm
@@ -296,8 +296,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 2693888
+      num_parameters: 285376
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-kh
@@ -312,8 +312,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 3971840
+      num_parameters: 581184
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-ms
@@ -328,8 +328,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 20425472
+      num_parameters: 2710726
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-rw-thigh
@@ -344,8 +344,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 2693888
+      num_parameters: 285376
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-rw-waist
@@ -360,8 +360,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 1907456
+      num_parameters: 153856
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-uci
@@ -376,8 +376,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 3971840
+      num_parameters: 581184
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: biodiffusion-wisdm
@@ -392,8 +392,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 56033298
+      num_parameters: 1114194
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-kh
@@ -408,8 +408,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 56033298
+      num_parameters: 1114194
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-ms
@@ -424,8 +424,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 56033298
+      num_parameters: 1114194
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-rw-thigh
@@ -440,8 +440,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 56033298
+      num_parameters: 1114194
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-rw-waist
@@ -456,8 +456,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 56033298
+      num_parameters: 1114194
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-uci
@@ -472,8 +472,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 56033298
+      num_parameters: 1114194
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-wisdm
@@ -488,8 +488,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 26857728
+      num_parameters: 522912
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-kh
@@ -504,8 +504,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 82891026
+      num_parameters: 1637106
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-ms
@@ -520,8 +520,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 82891026
+      num_parameters: 1637106
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-rw-thigh
@@ -536,8 +536,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 82891026
+      num_parameters: 1637106
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-rw-waist
@@ -552,8 +552,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 82891026
+      num_parameters: 1637106
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-uci
@@ -568,8 +568,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 82891026
+      num_parameters: 1637106
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: diffusionts-wisdm
@@ -584,8 +584,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 72165376
+      num_parameters: 4331670
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-kh
@@ -600,8 +600,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 72165376
+      num_parameters: 4331670
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-ms
@@ -616,8 +616,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 72165376
+      num_parameters: 4331670
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-rw-thigh
@@ -632,8 +632,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 72165376
+      num_parameters: 4331670
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-rw-waist
@@ -648,8 +648,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 72165376
+      num_parameters: 4331670
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-uci
@@ -664,8 +664,8 @@ checkpoints:
     role: pretrained
     load_mode: [generator, encoder]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 72165376
+      num_parameters: 4331670
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-wisdm
@@ -680,8 +680,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 25133056
+      num_parameters: 1049632
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-kh
@@ -696,8 +696,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 330702848
+      num_parameters: 6286660
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-ms
@@ -712,8 +712,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 23523328
+      num_parameters: 789856
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-rw-thigh
@@ -728,8 +728,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 23523328
+      num_parameters: 789856
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-rw-waist
@@ -744,8 +744,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 329093120
+      num_parameters: 6026884
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-uci
@@ -760,8 +760,8 @@ checkpoints:
     role: downstream
     load_mode: [encoder, classifier]
     computational_cost:
-      macs: null
-      num_parameters: null
+      macs: 332079104
+      num_parameters: 6682052
     versions:
       - repo_id: har-diffusion-representations-2026
         entrypoint: ts_ldm-wisdm
